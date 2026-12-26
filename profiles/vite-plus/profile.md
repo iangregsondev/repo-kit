@@ -78,7 +78,7 @@ You add these parts by hand, because each repo has its own version of the file:
      - `"type": "module"` changes how Node.js reads every `.js` file. If yours use `require`, leave it out, and remove `verbatimModuleSyntax` from `tsconfig.json`.
      - If you have a `packageManager` field, remove it: `devEngines` replaces it.
    - **`pnpm-workspace.yaml`:** add each setting, and keep your own `packages`, `catalog` and `overrides` entries beside the new ones.
-   - **`.gitignore`:** add the line, unless it's already there.
+   - **`.gitignore`:** add each line that isn't already there.
 
 3. **Install everything.** This also creates `pnpm-lock.yaml` and turns on the hook:
 

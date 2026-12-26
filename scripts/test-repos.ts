@@ -1,8 +1,23 @@
+import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { afterEach } from "node:test";
+
+import { afterEach } from "vite-plus/test";
+
+import { formatRecord } from "./record.ts";
 
 // Leaves out the settings of whoever runs the tests, and of any git hook they run in.
 const env = {
@@ -80,6 +95,80 @@ export function runScript(kit: string, folder: string, ...args: string[]) {
 
   return spawnSync(process.execPath, [script, ...args], { cwd: folder, env, encoding: "utf8" });
 }
+
+export function assertExplains(result: ReturnType<typeof runScript>, error: RegExp): void {
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, error);
+  assert.doesNotMatch(result.stderr, /\n +at /);
+}
+
+export function isRunnable(file: string): boolean {
+  return (statSync(file).mode & 0o100) !== 0;
+}
+
+/** Makes a repo where a file, a folder and a link are in the way of a profile's files. */
+export function makeBlockedRepo(): { kit: string; repo: string; outside: string } {
+  const { github, kit } = makeKit();
+  commit(github, "Add a profile", {
+    "profiles/example/profile.md": "# Example\n",
+    "profiles/example/files/a.md": "Old\n",
+  });
+  git(github, "tag", "v1.0.0");
+  commit(github, "Change a file and add three", {
+    "profiles/example/files/a.md": "New\n",
+    "profiles/example/files/docs/guide.md": "New\n",
+    "profiles/example/files/linked/guide.md": "New\n",
+    "profiles/example/files/notes.md": "New\n",
+  });
+  git(github, "tag", "v1.1.0");
+  const repo = makeRepo();
+  const outside = makeRepo();
+  symlinkSync(outside, join(repo, "linked"));
+  commit(repo, "Our own files", { docs: "Our own\n", "notes.md/monday.md": "Our own\n" });
+
+  return { kit, repo, outside };
+}
+
+export const blockedMessage = `Nothing was changed, because something is in the way of:
+  docs/guide.md: docs is a file, not a folder
+  linked/guide.md: linked is a link, not a folder
+  notes.md: this repo has a folder there
+Move or rename what's in the way, or add --keep <path> to go without the profile's file.
+`;
+
+export const keepBlocked = ["docs/guide.md", "linked/guide.md", "notes.md"].flatMap((path) => [
+  "--keep",
+  path,
+]);
+
+/** Makes a repo at v1.0.0, when v1.1.0 only changes which files are runnable. */
+export function makeRunnableUpdate(): { kit: string; repo: string } {
+  const { github, kit } = makeKit();
+  commit(github, "Add a profile", {
+    "profiles/example/profile.md": "# Example\n",
+    "profiles/example/files/build.sh": "echo hi\n",
+    "profiles/example/files/notes.md": "Notes\n",
+  });
+  chmodSync(join(github, "profiles/example/files/notes.md"), 0o755);
+  commit(github, "Make the wrong file runnable");
+  git(github, "tag", "v1.0.0");
+  chmodSync(join(github, "profiles/example/files/notes.md"), 0o644);
+  chmodSync(join(github, "profiles/example/files/build.sh"), 0o755);
+  commit(github, "Make the right file runnable");
+  git(github, "tag", "v1.1.0");
+  const repo = makeRepo();
+  writeFileSync(join(repo, "notes.md"), "Notes\n", { mode: 0o755 });
+  commit(repo, "Apply the profile", {
+    ".repo-kit.yml": formatRecord(new Map([["example", "v1.0.0"]])),
+    "build.sh": "echo hi\n",
+  });
+
+  return { kit, repo };
+}
+
+// Linux treats these as different names, so there the profile's files don't clash.
+export const ignoresCapitals = existsSync(import.meta.dirname.toUpperCase());
 
 function makeFolder(): string {
   const folder = mkdtempSync(join(tmpdir(), "repo-kit-test-"));

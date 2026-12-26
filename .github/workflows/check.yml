@@ -1,0 +1,56 @@
+name: Check
+
+# Checks the format, lint rules and types of the whole repo, then runs the tests.
+# The pre-commit hook only checks the files in a commit, and anyone can skip it.
+#
+# This runs code from the PR, so keep it on `pull_request` with read-only access.
+# Never move it to `pull_request_target`, which could let a PR change this repo.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# A new push to a PR cancels the run before it. On main, each run has its own group, so none of
+# them is cancelled.
+concurrency:
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      # Lets both finish, so a problem in only one of them is easy to see.
+      fail-fast: false
+      matrix:
+        # The oldest version README.md promises, and the one the types in pnpm-workspace.yaml match.
+        node: ["22.18.0", "24"]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Also installs the dependencies.
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Check format, lint rules and types
+        run: vp check
+
+      # Runs even if the check above failed, so one run shows every problem.
+      - name: Run the tests
+        if: ${{ !cancelled() }}
+        run: |
+          if git ls-files | grep -qE '\.(test|spec)\.[cm]?[jt]sx?$'; then
+            vp test
+          else
+            echo "No tests yet"
+          fi
