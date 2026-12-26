@@ -1,0 +1,18 @@
+# Don't install a version until it has been out for a week, so a harmful release has time to be
+# found and removed first. The value is in minutes.
+minimumReleaseAge: 10080
+
+catalogMode: prefer
+
+catalog:
+  # The same major version as the Node.js in .github/workflows/check.yml.
+  "@types/node": ^24
+  # Change these two together. `vite` is Vite+'s own build of Vite, and each version of vite-plus
+  # needs one exact version of it. To find the right one:
+  #   vp pm view vite-plus@<version> dependencies.vite
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
+
+# Makes every package use that build of Vite, not a second one.
+overrides:
+  vite@*: "catalog:"

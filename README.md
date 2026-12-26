@@ -4,7 +4,7 @@ Everything needed to set up a GitHub repo the same way every time, and to bring 
 
 Each **profile** sets up one thing, such as the repo's GitHub settings, its issue labels or a workflow. A profile explains what it does and why, holds the files it copies, and says how to check that it worked. Claude Code can follow it for you, or you can follow it yourself.
 
-**Status:** being built. There are no profiles yet.
+**Status:** being built. More [profiles](#profiles) are on the way.
 
 ## Ask Claude
 
@@ -103,7 +103,7 @@ Files that a profile no longer has are listed, but never deleted. Some profiles,
 
 ## Profiles
 
-None yet. Each profile will be listed here, with what it sets up.
+- **[vite-plus](profiles/vite-plus/profile.md):** formatting, linting, type checks and tests with Vite+. A pre-commit hook checks the files in each commit, and a workflow checks the whole repo and runs the tests. For TypeScript and JavaScript on Node.js.
 
 ## Learn more
 
