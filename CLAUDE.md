@@ -14,7 +14,7 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 - **`profile.md`** is required. Without it, the script doesn't treat the folder as a profile.
 - **`files/`** holds files to copy whole, at the paths they'll have in the repo: `files/.github/labels.yml` becomes `.github/labels.yml`.
 - **`parts/`** holds text that goes into a file the repo already has. The script never copies it, so `profile.md` says where each part goes, and how to compare it when updating.
-- **Gaps** in `files/` look like `{{gap: the project's name}}`, on one line. The script lists the ones not filled in yet. Use as few files as possible for them: once a gap is filled in, that file clashes whenever repo-kit changes it.
+- **Gaps** in `files/` look like `{{gap: the project's name}}`, on one line. The script lists the ones not filled in yet. Use as few files as possible for them: once a gap is filled in, that file clashes whenever repo-kit changes it. In YAML, put a gap in quotes, such as `name: "{{gap: the project's name}}"`, or the formatter breaks it.
 - **A one-time profile** is only a starting point, so it's never updated. Its `profile.md` starts with exactly these lines:
 
   ```markdown
@@ -25,5 +25,6 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 
   No other setting can go there, and any other `profile.md` can't start with `---`.
 - **When you add a profile**, add a line for it under "Profiles" in `README.md`.
+- **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`.
 
 **After changing the script**, run its tests: `node --test scripts/*.test.ts`.
