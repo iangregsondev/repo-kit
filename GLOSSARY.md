@@ -16,6 +16,10 @@ _Avoid_: Config, manifest, lock file
 A place in a **profile**'s file that each repo fills in with its own details.
 _Avoid_: Placeholder, variable
 
+**Part**:
+A piece of a **profile** that isn't copied as a whole file, such as a section for a file the repo already has. A person or Claude adds it.
+_Avoid_: Snippet, fragment, partial
+
 **As received**:
 A file exactly as its **profile** provides it at the version in the **record**, before the repo changes anything in it.
 
