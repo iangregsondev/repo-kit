@@ -11,6 +11,8 @@ export default defineConfig({
   test: {
     // Tests inside a profile are for the repos that use it, and may need another test tool.
     exclude: [...configDefaults.exclude, "profiles/**"],
+    // Each test runs git many times, which can be slow on a busy computer.
+    testTimeout: 30_000,
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],

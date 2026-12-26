@@ -28,4 +28,4 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 - **When you add a profile**, add a line for it under "Profiles" in `README.md`.
 - **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`.
 
-**Before opening a PR**, run `vp check`, and `vp test` if you changed the script. If `vp` stops because nothing is installed, run `vp install` first.
+**Before opening a PR**, run `vp check`, and `vp test` if you changed the script. To set them up, install Vite+ as described under "Before you start" in `profiles/vite-plus/profile.md`, then run `vp install`.
