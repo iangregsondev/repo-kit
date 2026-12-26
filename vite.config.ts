@@ -1,0 +1,17 @@
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({
+  // The pre-commit hook runs this on the files in the commit.
+  staged: {
+    "*": "vp check --fix",
+  },
+  // Formats everything Oxfmt supports, Markdown and YAML included, except what .gitignore lists.
+  // To leave out more files, add `ignorePatterns` here.
+  fmt: {},
+  lint: {
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    // Warnings fail too. Otherwise nobody would notice them in CI.
+    options: { typeAware: true, typeCheck: true, denyWarnings: true },
+  },
+});
