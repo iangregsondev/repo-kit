@@ -1,4 +1,4 @@
-import { defineConfig } from "vite-plus";
+import { configDefaults, defineConfig } from "vite-plus";
 
 export default defineConfig({
   // The pre-commit hook runs this on the files in the commit.
@@ -8,6 +8,10 @@ export default defineConfig({
   // Formats everything Oxfmt supports, Markdown and YAML included, except what .gitignore lists.
   // To leave out more files, add `ignorePatterns` here.
   fmt: {},
+  test: {
+    // Tests inside a profile are for the repos that use it, and may need another test tool.
+    exclude: [...configDefaults.exclude, "profiles/**"],
+  },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
