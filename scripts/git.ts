@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 
 /** Runs git in a folder, and returns its output as text. Throws if git fails. */
 export function git(folder: string, ...args: string[]): string {
-  return gitBytes(folder, ...args).toString().trim();
+  return gitBytes(folder, ...args)
+    .toString()
+    .trim();
 }
 
 /** Like `git`, but returns the output exactly as it is, for a file's content. */

@@ -924,7 +924,12 @@ function makeRepoToUpdate(): { kit: string; repo: string } {
   git(github, "tag", "v1.2.0");
   const repo = makeRepo();
   commit(repo, "Apply two profiles", {
-    ".repo-kit.yml": formatRecord(new Map([["example", "v1.1.0"], ["outline", "v1.1.0"]])),
+    ".repo-kit.yml": formatRecord(
+      new Map([
+        ["example", "v1.1.0"],
+        ["outline", "v1.1.0"],
+      ]),
+    ),
     "README.md": "Our own\n",
     "notes.md": "Second\n",
   });
@@ -980,7 +985,12 @@ test("check lists the gaps still to fill in, even in a one-time profile", () => 
   git(github, "tag", "v1.0.0");
   const repo = makeRepo();
   commit(repo, "Apply both profiles, then delete a file", {
-    ".repo-kit.yml": formatRecord(new Map([["example", "v1.0.0"], ["outline", "v1.0.0"]])),
+    ".repo-kit.yml": formatRecord(
+      new Map([
+        ["example", "v1.0.0"],
+        ["outline", "v1.0.0"],
+      ]),
+    ),
     "README.md": "# {{gap: the project's name}}\n",
     "notes.md": "# {{gap: the title}}\n",
   });
@@ -1145,7 +1155,10 @@ test("check and update leave a file that the repo replaced with a folder", () =>
 
   assert.equal(checked.stdout, "example at v1.0.0:\n  notes.md: this repo has a folder there\n");
   assert.equal(updated.status, 0, updated.stderr);
-  assert.match(updated.stdout, /Copied:\n {2}added\.md\nKept this repo's version of:\n {2}notes\.md\n/);
+  assert.match(
+    updated.stdout,
+    /Copied:\n {2}added\.md\nKept this repo's version of:\n {2}notes\.md\n/,
+  );
 });
 
 test("apply treats a file that's only runnable on one side as a clash", () => {
@@ -1404,7 +1417,10 @@ test("apply overwrites or keeps a committed file with Windows line endings", () 
   const result = runScript(kit, repo, "apply", "example", ...args);
 
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Copied:\n {2}replaced\.md \(overwritten\)\nKept .*:\n {2}kept\.md\n/);
+  assert.match(
+    result.stdout,
+    /Copied:\n {2}replaced\.md \(overwritten\)\nKept .*:\n {2}kept\.md\n/,
+  );
   assert.equal(readFileSync(join(repo, "kept.md"), "utf8"), "The same\r\n");
   assert.equal(readFileSync(join(repo, "replaced.md"), "utf8"), "From the profile\n");
 });

@@ -83,11 +83,11 @@ Get the newest script first, with `git pull` in your copy of repo-kit. Then work
 
    It compares each file as your repo received it, as it is now, and as it is in the new version:
 
-   | Changed by | What happens |
-   |---|---|
-   | Only repo-kit | The new version replaces it |
-   | Only your repo | Your version stays |
-   | Both | Nothing is changed until you choose |
+   | Changed by     | What happens                        |
+   | -------------- | ----------------------------------- |
+   | Only repo-kit  | The new version replaces it         |
+   | Only your repo | Your version stays                  |
+   | Both           | Nothing is changed until you choose |
 
    When both changed a file, the script prints the `show` commands that let you compare the versions. Then run the update again with `--overwrite <path>` or `--keep <path>` for each file. To combine the two, keep yours and add repo-kit's changes by hand.
 

@@ -73,7 +73,9 @@ function apply(profile: string, options: CopyOptions): void {
   const recordFile = join(repo, ".repo-kit.yml");
   const record = existsSync(recordFile) ? readRecord(repo) : new Map<string, string>();
   if (record.has(profile)) {
-    throw new Error(`The profile "${profile}" is already applied. To update it, run: update ${profile}`);
+    throw new Error(
+      `The profile "${profile}" is already applied. To update it, run: update ${profile}`,
+    );
   }
 
   const version = chooseVersion(kit, wanted);
@@ -81,7 +83,10 @@ function apply(profile: string, options: CopyOptions): void {
 
   const canKeep = (path: string) => isInRepo(repo, path) || findBlocker(repo, path) !== undefined;
   checkDecisions(options, { profile, version, files, canKeep });
-  stopIfBlocked(repo, files.filter(({ path }) => !keep.includes(path)));
+  stopIfBlocked(
+    repo,
+    files.filter(({ path }) => !keep.includes(path)),
+  );
 
   const clashes = files
     .filter((file) => {

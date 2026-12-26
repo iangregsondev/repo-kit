@@ -24,6 +24,7 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
   ```
 
   No other setting can go there, and any other `profile.md` can't start with `---`.
+
 - **When you add a profile**, add a line for it under "Profiles" in `README.md`.
 - **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`.
 
