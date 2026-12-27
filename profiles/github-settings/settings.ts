@@ -1,6 +1,18 @@
 // Sets a GitHub repo's settings, or checks them with --check. See profile.md beside it.
-import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
+
+import {
+  api,
+  explainFailure,
+  findRepo,
+  type Json,
+  pick,
+  read,
+  readAsAdmin,
+  readRepoName,
+  runMain,
+  send,
+} from "../../scripts/github.ts";
 
 /** Settings that are changed together, in one request to GitHub. */
 type Group = { settings: Setting[]; method: "PATCH" | "PUT"; path: string; body?: Json };
@@ -13,7 +25,7 @@ const usage = "Usage: settings.ts [--check] [<owner>/<repo>]";
 
 function main(): void {
   const { isCheck, name } = readArguments();
-  const { repo, groups, skipped, notes } = readRepo(name ?? findRepo());
+  const { repo, groups, skipped, notes } = readRepo(name ?? findRepo(usage));
 
   console.log(`Settings of ${repo}:`);
   const isMatch = groups.every(({ settings }) => settings.every(isRight));
@@ -49,16 +61,7 @@ function readArguments(): { isCheck: boolean; name: string | undefined } {
       allowPositionals: true,
       options: { check: { type: "boolean", default: false } },
     });
-    const [name, ...extra] = positionals;
-    if (extra.length > 0) {
-      throw new Error("You can only name one repo.");
-    }
-    // An empty name is probably a variable that isn't set, so it doesn't mean this folder's repo.
-    if (name !== undefined && !/^[\w-]+\/(?!\.{1,2}$)[\w.-]+$/.test(name)) {
-      throw new Error(`"${name}" isn't a repo's name, such as "owner/repo".`);
-    }
-
-    return { isCheck: values.check, name };
+    return { isCheck: values.check, name: readRepoName(positionals) };
   } catch (error) {
     throw new Error(`${(error as Error).message}\n${usage}`);
   }
@@ -69,22 +72,10 @@ function change(repo: string, groups: Group[]): void {
   for (const group of groups) {
     const wrong = group.settings.filter((setting) => !isRight(setting));
     if (wrong.length > 0) {
-      const { ok, error } = send(group);
+      const { ok, error } = send(group.method, group.path, group.body);
       if (!ok) {
-        // Without a clear refusal, such as if the connection dropped, only GitHub knows.
-        const isRefused = /\(HTTP 4\d\d\)/.test(error);
-        const outcome = isChanged
-          ? "The changes listed above were made. Once this is fixed, run it again to do the rest."
-          : "Nothing was changed.";
-        throw new Error(
-          [
-            `Couldn't change these in ${repo}: ${error}`,
-            ...wrong.map(({ name }) => `  ${name}`),
-            isRefused
-              ? outcome
-              : "These may have been changed anyway. To see, run it with --check.",
-          ].join("\n"),
-        );
+        const names = wrong.map(({ name }) => name);
+        throw explainFailure(repo, error, names, isChanged);
       }
       isChanged = true;
     }
@@ -108,12 +99,7 @@ function isRight({ now, wanted }: Setting): boolean {
 
 /** Reads every setting first, so that nothing is changed if one of them can't be read. */
 function readRepo(name: string): Repo {
-  const details = read(`repos/${name}`);
-  // GitHub also finds a renamed repo by its old name, but only its new name is safe to change.
-  const repo = String(details.full_name);
-  if (pick(details, "permissions.admin") !== true) {
-    throw new Error(`You need admin access to ${repo} to see its settings.`);
-  }
+  const { repo, details } = readAsAdmin(name);
 
   const setting = (name: string, source: Json, path: string, wanted: unknown): Setting => {
     const value = pick(source, path);
@@ -230,54 +216,9 @@ function describe(value: unknown): string {
   return value === false || value === "disabled" ? "off" : String(value);
 }
 
-type Json = Record<string, unknown>;
-
-/** Gets a value from inside an object, such as "permissions.admin". */
-function pick(source: unknown, path: string): unknown {
-  let value = source;
-  for (const key of path.split(".")) {
-    value = (value as Json | null | undefined)?.[key];
-  }
-
-  return value;
-}
-
-function findRepo(): string {
-  const origin = run("git", ["remote", "get-url", "origin"]);
-  if (!origin.ok) {
-    throw new Error(
-      `This folder has no remote called "origin", so say which repo you mean.\n${usage}`,
-    );
-  }
-
-  // Given the address, because in a clone of a fork gh may choose the original repo instead.
-  const address = origin.output.trim();
-  const { ok, output, error } = gh(["repo", "view", address, "--json", "nameWithOwner,url"]);
-  if (!ok) {
-    throw new Error(`Couldn't find ${address} on GitHub, so say which repo you mean: ${error}`);
-  }
-
-  const { nameWithOwner, url } = JSON.parse(output) as { nameWithOwner: string; url: string };
-  const { host } = new URL(url);
-  if (host !== "github.com") {
-    throw new Error(`This only works with github.com, not ${host}.`);
-  }
-
-  return nameWithOwner;
-}
-
-function read(path: string): Json {
-  const { ok, output, error } = gh(["api", path]);
-  if (!ok) {
-    throw new Error(`Couldn't read ${path} from GitHub: ${error}`);
-  }
-
-  return JSON.parse(output) as Json;
-}
-
 /** GitHub answers this with only a status: an empty answer for on, and an error for off. */
 function readAlerts(path: string): boolean {
-  const { ok, error } = gh(["api", path]);
+  const { ok, error } = api(path);
   if (!ok && !error.includes("Vulnerability alerts are disabled")) {
     throw new Error(`Couldn't read ${path} from GitHub: ${error}`);
   }
@@ -285,37 +226,4 @@ function readAlerts(path: string): boolean {
   return ok;
 }
 
-function send({ method, path, body }: Group) {
-  const args = ["api", path, "--method", method];
-
-  return body === undefined ? gh(args) : gh([...args, "--input", "-"], JSON.stringify(body));
-}
-
-function gh(args: string[], input?: string) {
-  return run("gh", args, input);
-}
-
-type Result = { ok: boolean; output: string; error: string };
-
-function run(command: "gh" | "git", args: string[], input?: string): Result {
-  // These make gh add colors to its JSON, which then can't be read.
-  const env = { ...process.env, CLICOLOR_FORCE: undefined, GH_FORCE_TTY: undefined };
-  const { status, stdout, stderr, error } = spawnSync(command, args, {
-    env,
-    input,
-    encoding: "utf8",
-  });
-  if (error) {
-    throw new Error(`Couldn't run ${command}: ${error.message}`);
-  }
-
-  return { ok: status === 0, output: stdout, error: stderr.trim() };
-}
-
-try {
-  main();
-} catch (error) {
-  console.error(error instanceof Error ? error.message : error);
-  // Not 1, which means that --check found a difference.
-  process.exitCode = 2;
-}
+runMain(main);
