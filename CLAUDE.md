@@ -26,6 +26,24 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
   No other setting can go there, and any other `profile.md` can't start with `---`.
 
 - **When you add a profile**, add a line for it under "Profiles" in `README.md`.
-- **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`.
+- **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`. Apply it with `--version origin/main`, because the script otherwise uses the newest release, which may not have it yet.
 
-**Before opening a PR**, run `vp check`, and `vp test` if you changed the script. To set them up, install Vite+ as described under "Before you start" in `profiles/vite-plus/profile.md`, then run `vp install`.
+## Changesets
+
+A PR that changes a profile or the script needs a changeset, which becomes a line in the changelog. Add one with `vp exec changeset`. If the change needs no release, such as a new comment in the script, run `vp exec changeset --empty`.
+
+- **Start it with what changed**, in bold: the profile's name, or `script`. For example, `**vite-plus:** the workflow now also runs on Node.js 26.` If a PR changes two profiles, add a changeset for each.
+- **Write it for someone deciding whether to update.** Say what's different for their repo.
+- **Choose the size by how much work the update is for them:**
+
+  | Size  | Meaning                                                                   | Example                                                   |
+  | ----- | ------------------------------------------------------------------------- | --------------------------------------------------------- |
+  | Major | A repo that updates has to do something extra, or something stops working | A profile is renamed, or the script needs a newer Node.js |
+  | Minor | Something new                                                             | A new profile, or a new file or setting in one            |
+  | Patch | A fix or clearer words                                                    | A corrected command in `profile.md`                       |
+
+- **Until `v1.0.0`, choose minor for a major change**, and start its text with "Action needed:", after the name: `**vite-plus:** Action needed: …`
+
+## Before opening a PR
+
+Run `vp check`, and `vp test` if you changed the script. To set them up, install Vite+ as described under "Before you start" in `profiles/vite-plus/profile.md`, then run `vp install`.

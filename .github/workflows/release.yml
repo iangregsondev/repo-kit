@@ -1,0 +1,136 @@
+name: Release
+
+# Runs on every push to main, and does one of these:
+# - If there are changesets, it opens or updates the release PR, which has the new version and
+#   its changelog.
+# - If there are none, because the release PR was just merged, it makes the tag and the GitHub
+#   release. If the version already has a tag, it does nothing.
+#
+# It never publishes a package to npm.
+#
+# If the variable RELEASE_BOT_CLIENT_ID is set, it works as that GitHub App, with the key in the
+# secret RELEASE_BOT_PRIVATE_KEY. Otherwise it uses GitHub's built-in token. Then someone has to
+# start the checks on the release PR, by clicking "Approve workflows to run".
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# Only one run at a time. The others wait instead of being cancelled, because a cancelled run
+# could leave a release without its tag.
+concurrency:
+  group: release-${{ github.ref }}
+  queue: max
+
+jobs:
+  choose:
+    name: Choose what to do
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Gets the tags too, to see whether this version already has one.
+          fetch-depth: 0
+
+      # Also installs the dependencies.
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version: "24"
+
+      - name: Look for changesets
+        id: mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+  release-pr:
+    name: Open or update the release PR
+    needs: choose
+    if: needs.choose.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only used without the release bot, which has its own permissions.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Gets the whole history, to find the PR that added each changeset.
+          fetch-depth: 0
+
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version: "24"
+
+      - name: Sign in as the release bot
+        id: bot
+        if: vars.RELEASE_BOT_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Say which token is used
+        run: echo "::notice::Using $TOKEN_NAME"
+        env:
+          TOKEN_NAME: ${{ steps.bot.outputs.token && 'the release bot' || 'the built-in token, because RELEASE_BOT_CLIENT_ID is not set' }}
+
+      - name: Open or update the release PR
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.bot.outputs.token || github.token }}
+          # Formats the changelog too, or the release PR could fail the format check. The option is
+          # for repos whose formatter ignores CHANGELOG.md, where `vp fmt` would fail without it.
+          script: bash -c "vp exec changeset version && vp fmt --no-error-on-unmatched-pattern CHANGELOG.md"
+          pr-title: "chore: release"
+          commit-message: "chore: release"
+
+  tag:
+    name: Make the tag and GitHub release
+    needs: choose
+    if: needs.choose.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only used without the release bot, which has its own permissions.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version: "24"
+
+      - name: Sign in as the release bot
+        id: bot
+        if: vars.RELEASE_BOT_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Say which token is used
+        run: echo "::notice::Using $TOKEN_NAME"
+        env:
+          TOKEN_NAME: ${{ steps.bot.outputs.token && 'the release bot' || 'the built-in token, because RELEASE_BOT_CLIENT_ID is not set' }}
+
+      - name: Make the tag and GitHub release
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.bot.outputs.token || github.token }}
+          # Without this, the action would publish the package to npm.
+          script: vp exec changeset git-tag

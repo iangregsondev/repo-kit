@@ -1,4 +1,5 @@
 # Profiles from https://github.com/iangregsondev/repo-kit, and the version each came from.
 # The copy script updates this file. Don't edit it by hand.
 profiles:
+  changesets: 69823e424e769429c76e1cd1895a73f0f7453057
   vite-plus: 6fa01368ac58ca3158719698680c1e22250c3f42
