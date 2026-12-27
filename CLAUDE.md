@@ -7,6 +7,19 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 - **Write each profile for a stranger's repo.** Names of projects, people and accounts are gaps to fill in, listed in `profile.md`. The only names to keep are repo-kit's own, those of tools, and those in copyright notices of files copied from elsewhere.
 - **Write each `profile.md` so a person can follow it without Claude:** give every command in full, and list every gap to fill in.
 
+## Workflow
+
+For every change to files in this repo:
+
+1. Open a GitHub issue first.
+2. Check the issue is labelled `ready-for-agent` or `ready-for-human`. If it has neither, stop and tell the maintainer. See `docs/agents/triage-labels.md`.
+3. Work in a worktree, on a branch from `origin/main` numbered after the issue, such as `chore/1-short-name`. When work starts, assign the issue: `gh issue edit <n> --add-assignee @me`.
+4. Leave changes uncommitted until the maintainer has reviewed them. Commit, push and open a PR only after they say so. Assign the PR too: `gh pr create --assignee @me`.
+
+If you don't have permission to assign, start only once the maintainer has assigned the issue to you, and leave out `--assignee @me`.
+
+Small wording fixes, such as typos and broken links, don't need an issue if the maintainer agrees. Skip steps 1 and 2, don't assign an issue, and leave the number out of the branch name, such as `docs/fix-typo`.
+
 ## What the script expects
 
 `scripts/repo-kit.ts` applies, checks and updates profiles. Each one is a folder, `profiles/<profile>/`:
@@ -28,6 +41,12 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 
 - **When you add a profile**, add a line for it under "Profiles" in `README.md`.
 - **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`. Apply it with `--version origin/main`, because the script otherwise uses the newest release, which may not have it yet.
+
+## Tests
+
+Write the test first, one behaviour at a time: run it and see it fail for the expected reason, then write the code that makes it pass. Never write all the tests up front, or the code before its test.
+
+For a bug, start with a test that reproduces it. Generated code, settings and purely visual changes don't need a test first. If anything else isn't worth testing, say why in the PR.
 
 ## Changesets
 
