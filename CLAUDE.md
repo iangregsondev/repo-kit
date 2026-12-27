@@ -20,6 +20,8 @@ If you don't have permission to assign, start only once the maintainer has assig
 
 Small wording fixes, such as typos and broken links, don't need an issue if the maintainer agrees. Skip steps 1 and 2, don't assign an issue, and leave the number out of the branch name, such as `docs/fix-typo`.
 
+- **PR descriptions:** start from `.github/pull_request_template.md` and fill in every section. `gh pr create --body` doesn't add the template by itself.
+
 ## What the script expects
 
 `scripts/repo-kit.ts` applies, checks and updates profiles. Each one is a folder, `profiles/<profile>/`:
