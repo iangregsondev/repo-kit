@@ -105,6 +105,7 @@ Files that a profile no longer has are listed, but never deleted. Some profiles,
 
 - **[vite-plus](profiles/vite-plus/profile.md):** formatting, linting, type checks and tests with Vite+. A pre-commit hook checks the files in each commit, and a workflow checks the whole repo and runs the tests. For TypeScript and JavaScript on Node.js.
 - **[changesets](profiles/changesets/profile.md):** releases with Changesets. Each pull request says what it changed, and merging a release PR makes the changelog entry, the tag and the GitHub release. For repos with one version, and it needs `vite-plus`.
+- **[github-settings](profiles/github-settings/profile.md):** the repo's settings on GitHub, such as squash merging only, secret scanning, Dependabot alerts and read-only GitHub Actions. A script sets them, and can check later whether any were changed. For any repo.
 
 ## Learn more
 

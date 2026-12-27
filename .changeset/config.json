@@ -13,7 +13,8 @@
     "profiles/**/.*/**/.*/**",
     "scripts/**",
     "!scripts/**/*.test.ts",
-    "!scripts/test-repos.ts"
+    "!scripts/test-repos.ts",
+    "!scripts/test-github.ts"
   ],
   "privatePackages": { "version": true, "tag": true }
 }
