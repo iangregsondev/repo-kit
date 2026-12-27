@@ -8,10 +8,10 @@ It's for repos on GitHub that also use the [`agent-skills`](../agent-skills/prof
 
 You add both parts by hand, because each repo has its own version of these files:
 
-| Part              | Goes in      |
-| ----------------- | ------------ |
-| `parts/CLAUDE.md` | `CLAUDE.md`  |
-| `parts/gitignore` | `.gitignore` |
+| Part              | Goes in                                        |
+| ----------------- | ---------------------------------------------- |
+| `parts/CLAUDE.md` | `CLAUDE.md`, or the file the repo uses instead |
+| `parts/gitignore` | `.gitignore`                                   |
 
 The starter has these sections:
 
@@ -53,11 +53,17 @@ The starter has these sections:
    - **Title:** keep the one the file has. If it has none, such as when `agent-skills` created the file, add the starter's.
    - **Order:** put the starter's sections above "Agent skills".
    - **The file already covers a subject**, such as tests: don't add a second set of rules. Compare the two, and let the maintainer decide which to keep.
-   - **The repo has only `AGENTS.md`:** add the sections there. Then create a `CLAUDE.md` that loads it, because Claude Code otherwise ignores `AGENTS.md` for anyone who has a `CLAUDE.local.md`:
+   - **The repo has `AGENTS.md`:** add the sections there, so that other agents see them too. Then make sure Claude Code loads that file, because by default it ignores `AGENTS.md` in a repo with a `CLAUDE.md` or `.claude/CLAUDE.md`, and for anyone who has a `CLAUDE.local.md`:
 
-     ```sh
-     echo '@AGENTS.md' > CLAUDE.md
-     ```
+     - **It has `CLAUDE.md`:** add the line `@AGENTS.md` at the top.
+     - **It has only `.claude/CLAUDE.md`:** add the line `@../AGENTS.md` at the top.
+     - **It has neither:** create a `CLAUDE.md` that loads it:
+
+       ```sh
+       echo '@AGENTS.md' > CLAUDE.md
+       ```
+
+     Skip this if one of them already loads `AGENTS.md`, with a line like these or as a symlink. Before you add a line, compare the two files, because Claude then reads both. If they disagree, let the maintainer decide which rule to keep.
 
 3. **Fill in the gaps.** Replace each one whole, braces included:
    - **The project's name**, in the title.
