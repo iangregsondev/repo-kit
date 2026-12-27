@@ -1,0 +1,1 @@
+- **PR descriptions:** start from `.github/pull_request_template.md` and fill in every section. `gh pr create --body` doesn't add the template by itself.
