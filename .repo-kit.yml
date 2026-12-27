@@ -8,5 +8,6 @@ profiles:
   issue-approved: 05e831b849a28f36ceb0bd06bf8f364a72fd938c
   license: 57a30f01841706c9c5d06a928356ca939d8369ae
   needs-info: f40b90ed7a43a00e6c45387b9717e249983c036d
+  pr-template: c97b468a9eff576e57cadecf75d5ec086aad8d9e
   protect-main: 23b1714beb16c4f9bb2055edf9dac6a10e32a5cc
   vite-plus: 6fa01368ac58ca3158719698680c1e22250c3f42
