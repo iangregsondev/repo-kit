@@ -19,9 +19,9 @@ These files are copied whole, and have no gaps to fill in:
 
 You add this part by hand, because each repo has its own version of the file:
 
-| Part              | Goes in     |
-| ----------------- | ----------- |
-| `parts/CLAUDE.md` | `CLAUDE.md` |
+| Part              | Goes in                                        |
+| ----------------- | ---------------------------------------------- |
+| `parts/CLAUDE.md` | `CLAUDE.md`, or the file the repo uses instead |
 
 It also creates five labels on GitHub: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`.
 
@@ -63,15 +63,32 @@ It also creates five labels on GitHub: `needs-triage`, `needs-info`, `ready-for-
    node ~/repo-kit/scripts/repo-kit.ts apply agent-skills --overwrite docs/agents/domain.md --keep docs/agents/issue-tracker.md
    ```
 
-2. **Add the part to `CLAUDE.md`.** This prints it:
+2. **Add the part to `CLAUDE.md`**, or to the file the repo uses instead. This prints it:
 
    ```sh
    node ~/repo-kit/scripts/repo-kit.ts show agent-skills parts/CLAUDE.md
    ```
 
-   - If `CLAUDE.md` already has an "Agent skills" section, replace that section.
-   - If the repo has `AGENTS.md` and no `CLAUDE.md`, add it there instead.
-   - If it has neither, create `CLAUDE.md` with this section in it.
+   - **The repo has `AGENTS.md`:** add it there, so that other agents see it too. Then make sure Claude Code loads that file, because by default it ignores `AGENTS.md` in a repo with a `CLAUDE.md` or `.claude/CLAUDE.md`, and for anyone who has a `CLAUDE.local.md`:
+
+     - **It has `CLAUDE.md`:** add the line `@AGENTS.md` at the top.
+     - **It has only `.claude/CLAUDE.md`:** add the line `@../AGENTS.md` at the top.
+     - **It has neither:** create a `CLAUDE.md` that loads it:
+
+       ```sh
+       echo '@AGENTS.md' > CLAUDE.md
+       ```
+
+     Skip this if one of them already loads `AGENTS.md`, with a line like these or as a symlink. Before you add a line, compare the two files, because Claude then reads both. If they disagree, let the maintainer decide which rule to keep.
+
+   - **It has no `AGENTS.md`, but has `CLAUDE.md` or `.claude/CLAUDE.md`:** add it to that file.
+   - **It has none of them:** create `CLAUDE.md` with this section in it:
+
+     ```sh
+     node ~/repo-kit/scripts/repo-kit.ts show agent-skills parts/CLAUDE.md > CLAUDE.md
+     ```
+
+   If the file already has an "Agent skills" section, replace that section. If another of these files has a copy, remove it, so there's only one to keep up to date.
 
 3. **Create the labels.** They appear on GitHub straight away, not when a pull request is merged:
 
@@ -85,7 +102,7 @@ It also creates five labels on GitHub: `needs-triage`, `needs-info`, `ready-for-
 
    If a label already exists, its command fails with "already exists" and changes nothing. That's expected for `wontfix`, which GitHub adds to most new repos. Run the other commands anyway.
 
-4. **If the repo has several glossaries**, one for each part of a large codebase, change the text under "Domain docs" in `CLAUDE.md` to say so:
+4. **If the repo has several glossaries**, one for each part of a large codebase, change the text under "Domain docs" in the section you added to say so:
 
    ```markdown
    Multi-context: `GLOSSARY-MAP.md` at the repo root points to each `GLOSSARY.md`. See `docs/agents/domain.md`.
