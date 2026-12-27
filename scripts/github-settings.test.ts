@@ -367,6 +367,16 @@ test("it works when something makes gh print colors", () => {
   }
 });
 
+test("it always uses github.com, even if gh is set to another server", () => {
+  const fake = makeDifferentRepo();
+  fake.env = { GH_HOST: "github.example.com" };
+
+  const result = runSettings(fake, "owner/example");
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual({ ...result.after, changes: [], env: {} }, makeMatchingRepo());
+});
+
 test("if GitHub's answer is lost, it doesn't claim that nothing was changed", () => {
   const fake = makeDifferentRepo();
   fake.dropped = ["PATCH repos/owner/example"];

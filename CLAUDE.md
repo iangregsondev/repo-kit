@@ -14,7 +14,7 @@ repo-kit holds profiles: folders that each set up one thing in a repo. `README.m
 - **`profile.md`** is required. Without it, the script doesn't treat the folder as a profile.
 - **`files/`** holds files to copy whole, at the paths they'll have in the repo: `files/.github/labels.yml` becomes `.github/labels.yml`.
 - **`parts/`** holds text that goes into a file the repo already has. The script never copies it, so `profile.md` says where each part goes, and how to compare it when updating.
-- **A script of the profile's own**, such as `settings.ts`, goes beside `profile.md`. It's never copied: people run it from their copy of repo-kit, so it always does what the newest version says. Its tests go in `scripts/`, because the test setup leaves out `profiles/`.
+- **A script of the profile's own**, such as `settings.ts`, goes beside `profile.md`. It's never copied: people run it from their copy of repo-kit, so it always does what the newest version says. What several of these scripts need, such as reading from GitHub, is in `scripts/github.ts`. Their tests go in `scripts/`, because the test setup leaves out `profiles/`.
 - **Gaps** in `files/` look like `{{gap: the project's name}}`, on one line. The script lists the ones not filled in yet. Use as few files as possible for them: once a gap is filled in, that file clashes whenever repo-kit changes it. In YAML, put a gap in quotes, such as `name: "{{gap: the project's name}}"`, or the formatter breaks it.
 - **A one-time profile** is only a starting point, so it's never updated. Its `profile.md` starts with exactly these lines:
 

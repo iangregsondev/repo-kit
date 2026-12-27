@@ -2,7 +2,7 @@
 
 Sets a repo's settings on GitHub, so every repo works the same way: how pull requests are merged, which security features are on, and what GitHub Actions may do. A script changes them, and can also check them later, because nothing in a repo's files shows when someone changes a setting.
 
-It's for any repo on GitHub, public or private. It doesn't protect the main branch.
+It's for any repo on GitHub, public or private. It doesn't protect the main branch: the [`protect-main`](../protect-main/profile.md) profile does.
 
 ## What it sets
 
