@@ -3,6 +3,7 @@
 profiles:
   agent-skills: 625eaed947c3d1c331827f9ad713581e4816df40
   changesets: 69823e424e769429c76e1cd1895a73f0f7453057
+  claude-md: 02d19d3ac2d782adf68a87c35c3bf71715fa0a33
   github-settings: a9c5b4910696b802d987a5c025dae5aaf0cbb155
   license: 57a30f01841706c9c5d06a928356ca939d8369ae
   protect-main: 23b1714beb16c4f9bb2055edf9dac6a10e32a5cc

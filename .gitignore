@@ -1,2 +1,8 @@
 node_modules/
 .vitest/
+
+# Claude Code: each person's own files
+CLAUDE.local.md
+CLAUDE.repo.local.md
+.claude/settings.local.json
+.claude/worktrees/
