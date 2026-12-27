@@ -6,5 +6,6 @@ profiles:
   claude-md: 02d19d3ac2d782adf68a87c35c3bf71715fa0a33
   github-settings: a9c5b4910696b802d987a5c025dae5aaf0cbb155
   license: 57a30f01841706c9c5d06a928356ca939d8369ae
+  needs-info: f40b90ed7a43a00e6c45387b9717e249983c036d
   protect-main: 23b1714beb16c4f9bb2055edf9dac6a10e32a5cc
   vite-plus: 6fa01368ac58ca3158719698680c1e22250c3f42
