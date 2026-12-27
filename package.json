@@ -1,10 +1,14 @@
 {
+  "name": "repo-kit",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "prepare": "vp config --no-agent"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "catalog:",
+    "@changesets/cli": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   },
