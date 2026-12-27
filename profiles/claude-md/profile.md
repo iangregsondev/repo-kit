@@ -116,7 +116,7 @@ The starter has these sections:
 
 - **You can keep your own instructions in `CLAUDE.local.md`**, beside `CLAUDE.md`. Claude Code reads both. Git ignores it, so nobody else gets it, and it isn't part of repo-kit. Git doesn't copy ignored files into new worktrees, so add it there yourself.
 - **Claude Code doesn't read `CLAUDE.repo.local.md` by itself.** It's for people whose `CLAUDE.local.md` links to instructions they use in several repos, and who want a separate file for one repo. Link to it with a line in `CLAUDE.local.md` that says `@CLAUDE.repo.local.md`.
-- **These are instructions, not checks.** Claude can miss one, and nothing here stops a pull request that has no issue.
+- **These are instructions, not checks.** Claude can miss one, and nothing here stops a pull request that has no issue. The [`issue-approved`](../issue-approved/profile.md) profile adds a check that fails one, and [`protect-main`](../protect-main/profile.md) can then block the merge.
 - **A profile that checks part of the workflow explains itself** in a file in `docs/agents/`, such as which label a small fix needs. `triage-labels.md` tells agents to read those files, so the starter doesn't mention them.
 - **Keep `CLAUDE.md` short.** Claude reads all of it in every chat. Put longer explanations on their own page, and say when to read it.
 

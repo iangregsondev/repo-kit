@@ -60,10 +60,13 @@ A pull request doesn't have to include the newest commits of the main branch. Ot
 
 If you use these profiles, their checks are safe to require:
 
-| Profile                                  | Checks      |
-| ---------------------------------------- | ----------- |
-| [`vite-plus`](../vite-plus/profile.md)   | `Check`     |
-| [`changesets`](../changesets/profile.md) | `Changeset` |
+| Profile                                          | Checks           |
+| ------------------------------------------------ | ---------------- |
+| [`vite-plus`](../vite-plus/profile.md)           | `Check`          |
+| [`changesets`](../changesets/profile.md)         | `Changeset`      |
+| [`issue-approved`](../issue-approved/profile.md) | `Issue approved` |
+
+The workflow of `issue-approved` has `branches: [main]`, but it's still safe if `main` is your default branch: it runs on every pull request into the branch that the ruleset protects.
 
 If your repo changed a workflow, the names can differ. The script lists the ones it finds.
 
@@ -125,7 +128,7 @@ For use in another script, it exits with 0 if everything matches, 1 if a rule di
 - **Run the check again now and then.** An admin can still change or delete a ruleset, and nothing tells you. If someone removes a required check, `--check` still passes, because only you know which ones you chose. Look at the list it prints.
 - **When a check gets a new name, require that name just before you merge the pull request that changes it.** Otherwise that pull request is blocked, because the old name no longer reports. This also happens when the name has a version in it, such as `Test (Node 24)`. Name every check you want to require, not only the new one. Other open pull requests then need the newest commits of the main branch, so that they run the new check too.
 - **Someone still has to read each pull request.** A pull request can change the workflow that checks it, and make it pass.
-- **If you use the `changesets` profile without a release bot**, the checks on the release pull request only start when you click "Approve workflows to run". Until then, it can't be merged.
+- **If you use the `changesets` profile without a release bot**, the checks on the release pull request only start when you click "Approve workflows to run". Until then, it can't be merged. `Issue approved` doesn't start with that button: edit the pull request's description instead, just before you merge it.
 - **If you're stuck and must turn a ruleset off for a moment**, find its ID with `gh ruleset list`, then run:
 
   ```sh
