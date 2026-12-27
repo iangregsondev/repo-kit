@@ -124,7 +124,7 @@ It also creates five labels on GitHub: `needs-triage`, `needs-info`, `ready-for-
 
 ## Good to know
 
-- **The lifecycle is done by hand.** Nothing on GitHub enforces it. When someone asks an agent what to work on next, it also looks for replies to questions, and for issues that have had no reply for 14 days. Until someone asks, a reply can go unnoticed. If many people outside the project open issues, apply the `needs-info` profile too, once repo-kit has it: its workflow checks every day.
+- **The lifecycle is done by hand.** Nothing on GitHub enforces it. When someone asks an agent what to work on next, it also looks for replies to questions, and for issues that have had no reply for 14 days. Until someone asks, a reply can go unnoticed. If many people outside the project open issues, apply the [`needs-info`](../needs-info/profile.md) profile too: its workflow checks every day.
 - **A workflow that does part of the lifecycle gets its own file in `docs/agents/`**, such as `needs-info.md`. `triage-labels.md` tells agents to read those too. If you add a workflow of your own, describe it in a file there, and leave `triage-labels.md` as it is, so updates don't clash.
 - **Issues you already have don't get a label.** This lists the open ones without a triage label, so you can decide each one:
 
