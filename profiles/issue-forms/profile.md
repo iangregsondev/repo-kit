@@ -91,7 +91,7 @@ A feature's acceptance criteria can be left empty, because the person asking may
    - **What's the most serious effect a bug can have in this project?** For example, "Data is lost or changed". It helps you decide what to look at first. You can add more, each on its own line and in quotes, with the most serious first. Keep "Not sure" above them all, because GitHub preselects the first option. Otherwise, someone who skips the question reports an effect they didn't choose.
    - **What can a bug here depend on?** Give an example of the details you need, such as "macOS 27, Firefox 150" for a website, or "Node.js 26, Ubuntu 26.04" for a command line tool.
 
-3. **Check where the start of `bug.yml` sends security problems.** It says to use the repo's Security tab, which works if private vulnerability reporting is on. The [`github-settings`](../github-settings/profile.md) profile turns that on in a public repo. If it's off, say where to report them instead, such as an email address.
+3. **Check where the start of `bug.yml` sends security problems.** It says to use the repo's "Security and quality" tab, which works if private vulnerability reporting is on. The [`github-settings`](../github-settings/profile.md) profile turns that on in a public repo. If it's off, say where to report them instead, such as an email address.
 
 4. **In a private repo, change the start of `bug.yml` too.** It says "This issue is public", so delete that sentence. Keep the rest if some people who can see the issues shouldn't see private details. Otherwise, delete the whole `- type: markdown` block.
 

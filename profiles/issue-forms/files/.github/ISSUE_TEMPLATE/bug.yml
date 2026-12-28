@@ -7,7 +7,7 @@ body:
       value: |
         **This issue is public.** Hide anything private in text, screenshots and logs, such as {{gap: what people must hide, such as customers' names and email addresses}}.
 
-        If it's a security problem, don't report it here. Use the repo's Security tab instead.
+        If it's a security problem, don't report it here. Use the repo's "Security and quality" tab instead, which may be in the "..." menu.
   - type: textarea
     id: actual
     attributes:
