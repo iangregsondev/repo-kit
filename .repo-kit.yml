@@ -5,6 +5,8 @@ profiles:
   ai-label: a5e73a6f671981287f522e79fe96a65fa24ada89
   changesets: 69823e424e769429c76e1cd1895a73f0f7453057
   claude-md: d1d0a0882578a4f902e20ae51f4a801166f1ebd6
+  codeowners: ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09
+  contributing: ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09
   github-settings: a9c5b4910696b802d987a5c025dae5aaf0cbb155
   issue-approved: 05e831b849a28f36ceb0bd06bf8f364a72fd938c
   issue-forms: 02a8202ba225b819667fc74d9e51db07d51bc263
@@ -12,4 +14,5 @@ profiles:
   needs-info: f40b90ed7a43a00e6c45387b9717e249983c036d
   pr-template: c97b468a9eff576e57cadecf75d5ec086aad8d9e
   protect-main: 23b1714beb16c4f9bb2055edf9dac6a10e32a5cc
+  security: ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09
   vite-plus: 6fa01368ac58ca3158719698680c1e22250c3f42
