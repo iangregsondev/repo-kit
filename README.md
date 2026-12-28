@@ -117,6 +117,7 @@ Files that a profile no longer has are listed, but never deleted. Some profiles,
 - **[security](profiles/security/profile.md):** a security policy, `SECURITY.md`. It says how to report a vulnerability privately, how soon you reply, and what happens next. For public repos on GitHub.
 - **[codeowners](profiles/codeowners/profile.md):** a `CODEOWNERS` file, so GitHub asks the maintainer to review each pull request that someone else opens. For public repos on GitHub, and private ones on a paid plan.
 - **[claude-md](profiles/claude-md/profile.md):** a starter `CLAUDE.md`, so Claude Code follows the same workflow in every repo: an approved issue first, a worktree for each change, tests before code, and a review before anything is committed. It also keeps each person's own Claude Code files out of git. For repos on GitHub, and it needs `agent-skills`.
+- **[renovate](profiles/renovate/profile.md):** dependency updates with Renovate. Minor and patch updates come in one pull request a week, major ones wait for your approval, and most new versions wait 3 days, but security fixes don't. A workflow checks its settings. For repos on GitHub, in any language that Renovate supports.
 - **[license](profiles/license/profile.md):** a licence for the repo: MIT, GPL-3.0-or-later or AGPL-3.0-or-later. It helps you choose, has the standard text for `LICENSE`, and checks that GitHub recognises it. For repos whose code others may use.
 
 ## Learn more
