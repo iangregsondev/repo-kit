@@ -53,4 +53,4 @@ jobs:
         env:
           # Renovate finds this version by the comment below, and keeps it up to date.
           # renovate: datasource=npm depName=renovate
-          VALIDATOR_VERSION: 45.51.4
+          VALIDATOR_VERSION: 45.53.0
