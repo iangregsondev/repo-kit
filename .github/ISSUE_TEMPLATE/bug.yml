@@ -1,0 +1,61 @@
+name: Bug report
+description: Something is broken or doesn't behave as expected
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Hide anything private in text, screenshots and logs, such as tokens, and the names of private repos, projects and people.
+
+        If it's a security problem, don't report it here. Use the repo's Security tab instead.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Apply the vite-plus profile to a repo, and commit the files
+        2. Run `node ~/repo-kit/scripts/repo-kit.ts check`
+        3. It says that a file is different, but nobody changed it
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Effect
+      description: If more than one fits, choose the one nearest the top.
+      options:
+        - "Files or changes in a repo are lost"
+        - "A repo gets a wrong file or setting"
+        - Something doesn't work
+        - Display or wording only
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "macOS 27, Node.js 26, git 2.55"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Check for private details first.
