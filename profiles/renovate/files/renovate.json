@@ -1,0 +1,56 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "config:best-practices is the starting point from Renovate's maintainers. It also pins GitHub Actions to commits and opens the Dependency Dashboard issue.",
+    "group:allNonMajor puts all minor and patch updates in one PR, so there are fewer to review.",
+    "helpers:pinGitHubActionDigestsToSemver writes the full version beside each action's commit, such as v7.0.1. config:best-practices alone would write only v7.",
+    "customManagers:githubActionsVersions updates the versions in workflows that have a '# renovate:' comment above them.",
+    "schedule:weekly opens PRs early on Monday, before 4:00 in the time zone below. Security fixes don't wait for it.",
+    "config:best-practices uses fix(deps) for some updates. :semanticCommits and :semanticCommitTypeAll(chore) make them all chore(deps).",
+    "minimumReleaseAge gives others time to spot a bad or malicious release. config:best-practices already waits 3 days for npm, and this does the same for everything else. Security fixes don't wait, except for GitHub Actions: they're pinned to commits, and GitHub sends no security alerts for pinned actions.",
+    "minimumReleaseAgeExcludeSecurityUpdates lets a security fix past the package manager's own wait too, such as minimumReleaseAge in pnpm-workspace.yaml. Otherwise the PR with the fix fails until that wait is over.",
+    "postUpdateOptions is only for Go, and does nothing in other repos. gomodTidy tidies go.mod and go.sum. gomodUpdateImportPaths changes the import paths in the code after a major update. Without it, Renovate also skips go mod tidy for those updates."
+  ],
+  "extends": [
+    "config:best-practices",
+    "group:allNonMajor",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "customManagers:githubActionsVersions",
+    "schedule:weekly",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "{{gap: the time zone, such as Europe/Paris}}",
+  "labels": ["bot:renovate"],
+  "minimumReleaseAge": "3 days",
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  },
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "packageRules": [
+    {
+      "description": "These updates often have no release date, and without this they would wait forever. If there is a date, the 3 days still apply, except for npm packages: config:best-practices turns the wait off for most of these. For lockFileMaintenance, only the package manager's own wait counts.",
+      "matchUpdateTypes": [
+        "bump",
+        "digest",
+        "lockFileMaintenance",
+        "lockfileUpdate",
+        "pin",
+        "pinDigest",
+        "replacement",
+        "rollback"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Python and Java versions have no release dates, and neither do Docker images outside Docker Hub, such as on ghcr.io. Without this, their updates would wait forever. If there is a date, the 3 days still apply.",
+      "matchDatasources": ["docker", "java-version", "python-version"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Major updates can break things, so each one waits for approval on the Dependency Dashboard. Security fixes don't wait, except for GitHub Actions.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

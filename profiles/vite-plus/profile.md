@@ -158,14 +158,14 @@ You add these parts by hand, because each repo has its own version of the file:
 ## Good to know
 
 - **Each copy of the repo needs `vp install` once**, and so does each git worktree. Until then the hook doesn't run there, and nothing warns you.
-- **New versions of packages wait a week** before pnpm installs them, so a harmful release has time to be found and removed. To let one in sooner, such as an urgent security fix, add it to `pnpm-workspace.yaml`, and remove it after a week:
+- **New versions of packages wait 3 days** before pnpm installs them, so a harmful release has time to be found and removed. To let one in sooner, such as an urgent security fix, add it to `pnpm-workspace.yaml`, and remove it after 3 days:
 
   ```yaml
   minimumReleaseAgeExclude:
     - some-package@1.2.3
   ```
 
-- **pnpm's own version is in `package.json`**, under `devEngines`. When you change it, choose one that has been out for a week.
+- **pnpm's own version is in `package.json`**, under `devEngines`. When you change it, choose one that has been out for 3 days.
 - **The workflow uses Node.js 24.** When you change that in `check.yml`, change `@types/node` in `pnpm-workspace.yaml` to match.
 - **Lint warnings fail the checks**, so a new version of Vite+ can bring new failures. To turn off a rule you disagree with, set it to `"off"` under `rules` in `vite.config.ts`.
 - **To check types in JavaScript files too**, add these to `compilerOptions` in `tsconfig.json`. Older code can show many errors at first:
