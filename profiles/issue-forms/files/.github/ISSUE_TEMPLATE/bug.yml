@@ -1,0 +1,58 @@
+name: Bug report
+description: Something is broken or doesn't behave as expected
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Hide anything private in text, screenshots and logs, such as {{gap: what people must hide, such as customers' names and email addresses}}.
+
+        If it's a security problem, don't report it here. Use the repo's Security tab instead.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. {{gap: example steps that lead to a bug in this project, one per line, such as 'Open the settings page'}}
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Effect
+      description: If more than one fits, choose the one nearest the top.
+      options:
+        - "{{gap: the most serious effect a bug can have in this project, such as 'Data is lost or changed'}}"
+        - Something doesn't work
+        - Display or wording only
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "{{gap: an example of what a bug can depend on, such as 'macOS 27, Firefox 150'}}"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Check for private details first.
