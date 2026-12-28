@@ -118,7 +118,7 @@ Each section has a hint in an HTML comment, `<!-- like this -->`. People see it 
 ## Good to know
 
 - **Nothing checks that people fill it in.** They can delete a section or leave it empty, so look at the description when you review.
-- **Keep the `**AI:**` line as it is**, with the answer after it on the same line. A workflow can then read it. "None" is the only answer that means no AI was used.
+- **Keep the `**AI:**` line as it is**, with the answer after it on the same line. The [`ai-label`](../ai-label/profile.md) profile reads it, and labels the pull requests that used AI. "None" is the only answer that means no AI was used.
 - **"Closes #123" only closes the issue when the pull request is merged into the default branch.** "Part of #123" never closes it.
 - **To require an approved issue**, apply the [`issue-approved`](../issue-approved/profile.md) profile too. The template only asks for one.
 - **The hints can end up in the main branch's history.** If the repo uses the description as the message of a squash commit, the message includes the hidden hints too. The [`github-settings`](../github-settings/profile.md) profile leaves that message empty.
