@@ -138,7 +138,7 @@ This checks everything except closing an issue, which takes 14 days. It also han
 - **It can run hours late.** It's planned for 01:30 UTC, but GitHub starts scheduled workflows when it has room.
 - **An issue the workflow closes usually keeps `needs-info` for another day.** GitHub's list of closed issues isn't up to date yet when the cleanup runs, so the next run removes the label.
 - **A reply on a closed issue doesn't reopen it.** GitHub notifies the people who follow the issue, and the maintainer decides.
-- **To wait longer or shorter than 14 days**, change `days-before-issue-close` in the workflow, and the number in its comments, in the closing message and in `docs/agents/needs-info.md`. Those files can then clash when you update.
+- **To wait longer or shorter than 14 days**, change `days-before-issue-close` in the workflow, and the number in its comments, in the closing message and in `docs/agents/needs-info.md`. Those files can then clash when you update. If the repo has a contributing guide that mentions the 14 days, such as from the [`contributing`](../contributing/profile.md) profile, change it there too.
 
 ## Update it
 
