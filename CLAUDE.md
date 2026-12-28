@@ -22,6 +22,21 @@ Small wording fixes, such as typos and broken links, don't need an issue if the 
 
 - **PR descriptions:** start from `.github/pull_request_template.md` and fill in every section. `gh pr create --body` doesn't add the template by itself.
 
+## Problems you notice
+
+If you notice a problem that your current task doesn't cover, don't fix it as part of that change, and don't ignore it. If you can't finish your task without a fix, say so and wait.
+
+**If it could be a security problem, tell the maintainer privately and stop**, even if it's in another project. Don't put it in an issue, PR or comment, because those may be public. The maintainer decides how to report it.
+
+For any other problem:
+
+1. Tell the maintainer what you found and how to reproduce it. If it only needs a small wording fix, offer to make that separately without an issue, as "Workflow" says, and skip the next steps.
+2. Search the issues, including closed ones: `gh issue list --state all --search "<words>"`. If an open one covers it, offer to add a comment with what's new. If a closed one does, tell the maintainer why it was closed, and let them decide.
+3. Otherwise, draft an issue: what's wrong, how to reproduce it, and what you expected. Create it only once the maintainer agrees, with `--label needs-triage` or the label they agreed.
+4. Once it's labelled `ready-for-agent` or `ready-for-human`, offer to work on it, following "Workflow".
+
+If the problem is in something this repo gets from elsewhere, such as a repo-kit profile listed in `.repo-kit.yml`, search and draft the issue for that project instead: add `-R <owner>/<repo>` to the `gh` commands. Leave out anything about this repo that isn't public. Create it only if the project is the maintainer's too, and they agree. Follow that project's own rules for labels. If it isn't theirs, give them the draft to post.
+
 ## What the script expects
 
 `scripts/repo-kit.ts` applies, checks and updates profiles. Each one is a folder, `profiles/<profile>/`:
