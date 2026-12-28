@@ -7,7 +7,7 @@ profiles:
   claude-md: d1d0a0882578a4f902e20ae51f4a801166f1ebd6
   github-settings: a9c5b4910696b802d987a5c025dae5aaf0cbb155
   issue-approved: 05e831b849a28f36ceb0bd06bf8f364a72fd938c
-  issue-forms: a3aa10140a3b5ccea8b5812bef9d21ed111a6704
+  issue-forms: 02a8202ba225b819667fc74d9e51db07d51bc263
   license: 57a30f01841706c9c5d06a928356ca939d8369ae
   needs-info: f40b90ed7a43a00e6c45387b9717e249983c036d
   pr-template: c97b468a9eff576e57cadecf75d5ec086aad8d9e
