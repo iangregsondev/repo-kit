@@ -1,6 +1,6 @@
-# Don't install a version until it has been out for a week, so a harmful release has time to be
+# Don't install a version until it has been out for 3 days, so a harmful release has time to be
 # found and removed first. The value is in minutes.
-minimumReleaseAge: 10080
+minimumReleaseAge: 4320
 
 catalogMode: prefer
 
