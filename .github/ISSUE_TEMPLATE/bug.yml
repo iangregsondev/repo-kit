@@ -34,13 +34,13 @@ body:
     id: impact
     attributes:
       label: Effect
-      description: If more than one fits, choose the one nearest the top.
+      description: If more than one fits, choose the most serious.
       options:
+        - Not sure
         - "Files or changes in a repo are lost"
         - "A repo gets a wrong file or setting"
         - Something doesn't work
         - Display or wording only
-        - Not sure
     validations:
       required: true
   - type: input
