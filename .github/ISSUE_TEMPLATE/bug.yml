@@ -7,7 +7,7 @@ body:
       value: |
         **This issue is public.** Hide anything private in text, screenshots and logs, such as tokens, and the names of private repos, projects and people.
 
-        If it's a security problem, don't report it here. Use the repo's Security tab instead.
+        If it's a security problem, don't report it here. Use the repo's "Security and quality" tab instead, which may be in the "..." menu.
   - type: textarea
     id: actual
     attributes:
