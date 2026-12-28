@@ -17,11 +17,11 @@ These files are copied whole, into `.github/ISSUE_TEMPLATE/`:
 
 The forms ask for:
 
-| Form    | Must be answered                                                             | Can be left empty                                 | Labels it adds                   |
-| ------- | ---------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------- |
-| Bug     | What happened, what you expected, steps to reproduce, effect and environment | Version or commit, logs or screenshots            | `bug` and `needs-triage`         |
-| Feature | Problem and proposed solution                                                | Acceptance criteria, current workaround and notes | `enhancement` and `needs-triage` |
-| Task    | Goal and acceptance criteria                                                 | Notes                                             | `needs-triage`                   |
+| Form    | Must be answered                                                     | Can be left empty                                                     | Labels it adds                   |
+| ------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------- |
+| Bug     | What happened, what you expected, steps to reproduce and environment | Effect (starts as "Not sure"), version or commit, logs or screenshots | `bug` and `needs-triage`         |
+| Feature | Problem and proposed solution                                        | Acceptance criteria, current workaround and notes                     | `enhancement` and `needs-triage` |
+| Task    | Goal and acceptance criteria                                         | Notes                                                                 | `needs-triage`                   |
 
 A feature's acceptance criteria can be left empty, because the person asking may not know them. A task usually comes from someone who works on the repo, so there they're required.
 
@@ -88,7 +88,7 @@ A feature's acceptance criteria can be left empty, because the person asking may
        3. The page is empty
      ```
 
-   - **What's the most serious effect a bug can have in this project?** For example, "Data is lost or changed". It helps you decide what to look at first. You can add more, each on its own line and in quotes, with the most serious at the top.
+   - **What's the most serious effect a bug can have in this project?** For example, "Data is lost or changed". It helps you decide what to look at first. You can add more, each on its own line and in quotes, with the most serious first. Keep "Not sure" above them all, because GitHub preselects the first option. Otherwise, someone who skips the question reports an effect they didn't choose.
    - **What can a bug here depend on?** Give an example of the details you need, such as "macOS 27, Firefox 150" for a website, or "Node.js 26, Ubuntu 26.04" for a command line tool.
 
 3. **Check where the start of `bug.yml` sends security problems.** It says to use the repo's Security tab, which works if private vulnerability reporting is on. The [`github-settings`](../github-settings/profile.md) profile turns that on in a public repo. If it's off, say where to report them instead, such as an email address.
@@ -151,7 +151,7 @@ The forms are yours once they're copied, so change them to fit the repo. Each qu
 
 - **`gh issue create --body` doesn't use the forms**, so it asks nothing and adds no label. Agents usually open issues this way. `docs/agents/triage-labels.md`, from `agent-skills`, tells them to add `--label needs-triage`.
 - **Blank issues get no label.** If you open one, add `needs-triage` yourself, or it can be missed.
-- **To make reporting a security problem easier to find**, you can also add a link to `config.yml`, as above. If private vulnerability reporting is on, use the address `https://github.com/<owner>/<repo>/security/advisories/new`.
+- **If private vulnerability reporting is on, you don't need to add a link for security problems.** GitHub shows "Report a security vulnerability" beside the forms by itself. If it's off, and you have a web page that says where to report them, you can add a link to it in `config.yml`, as above.
 - **Issues that are already open don't change.**
 
 ## Update it
