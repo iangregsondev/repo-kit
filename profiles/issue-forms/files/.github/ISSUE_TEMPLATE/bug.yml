@@ -32,12 +32,12 @@ body:
     id: impact
     attributes:
       label: Effect
-      description: If more than one fits, choose the one nearest the top.
+      description: If more than one fits, choose the most serious.
       options:
+        - Not sure
         - "{{gap: the most serious effect a bug can have in this project, such as 'Data is lost or changed'}}"
         - Something doesn't work
         - Display or wording only
-        - Not sure
     validations:
       required: true
   - type: input
