@@ -18,14 +18,15 @@ The starter has these sections:
 | Section             | What it says                                                                                                                                                | Why                                                                             |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Workflow            | Start from an approved issue, assign it, work in a worktree, and wait for review to commit. Small wording fixes can skip the issue if the maintainer agrees | The maintainer decides what gets worked on, and sees each change before it's in |
+| Problems you notice | Report a problem the task doesn't cover, instead of fixing it in passing. Search the issues first, and create one only if the maintainer agrees             | Problems don't get lost, and each change stays about one thing                  |
 | Architecture        | Which page to read before writing code, and to keep it right                                                                                                | New code goes where it belongs, and the page doesn't fall behind                |
 | Tests               | Write each test before its code, and what doesn't need one first                                                                                            | A test that has never failed may not test anything                              |
 | The repo's own ones | Whatever only this repo needs, such as rules for its language. This section is a gap                                                                        | The other sections can stay the same in every repo                              |
 
 ## Before you start
 
-- **Apply [`agent-skills`](../agent-skills/profile.md) too**, before this profile or in the same pull request. The workflow uses its `ready-for-agent` and `ready-for-human` labels, and points to its `docs/agents/triage-labels.md`.
-- **Install [GitHub's command line tool](https://cli.github.com)**, `gh`, and sign in with `gh auth login`. The workflow uses it to assign issues and open pull requests.
+- **Apply [`agent-skills`](../agent-skills/profile.md) too**, before this profile or in the same pull request. The starter uses its `needs-triage`, `ready-for-agent` and `ready-for-human` labels, and points to its `docs/agents/triage-labels.md`.
+- **Install [GitHub's command line tool](https://cli.github.com)**, `gh`, and sign in with `gh auth login`. The starter uses it to search, create and assign issues, and to open pull requests.
 - **Check the name of the main branch.** The workflow says `origin/main`. If yours has another name, change it there.
 
 ## Apply it
