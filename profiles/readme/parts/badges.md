@@ -1,0 +1,2 @@
+[![Tests](https://github.com/{{gap: the repo's owner and name, such as octocat/hello-world}}/actions/workflows/{{gap: the workflow's file name, such as test.yml}}/badge.svg)](https://github.com/{{gap: the repo's owner and name, such as octocat/hello-world}}/actions/workflows/{{gap: the workflow's file name, such as test.yml}})
+[![Newest release](https://img.shields.io/github/v/release/{{gap: the repo's owner and name, such as octocat/hello-world}})](https://github.com/{{gap: the repo's owner and name, such as octocat/hello-world}}/releases/latest)
