@@ -10,6 +10,7 @@ A version is a release or, for work that isn't released yet, the full hash of a 
 - **One version for the whole repo in the record:** simpler, but a repo couldn't update one profile and leave the others for later.
 - **Storing the as-received files in each repo:** comparing wouldn't need repo-kit's history, but every file would be there twice.
 - **No record:** nobody could tell which profiles a repo has, or what to compare its files with.
+- **Recording a repo's groups too:** `check` could say when a group has gained a profile that the repo doesn't have. But the repo itself already shows most of what decides its groups, such as whether it's public, and a recorded group can go out of date. Claude works them out again when someone asks what's missing, so it may suggest a profile that was left out on purpose.
 
 ## Consequences
 

@@ -43,11 +43,13 @@ Claude lists the profiles that fit, and why. Nothing changes until you ask it to
 
 ## Profiles
 
+Not sure which ones you need? [Groups](docs/groups.md) list the profiles that suit every repo, public repos, and repos that make releases. Tell Claude what kind of repo you have, and it suggests a list for you to change before anything is applied.
+
 **Code and releases**
 
 | Profile                                      | What it sets up                                                              |
 | -------------------------------------------- | ---------------------------------------------------------------------------- |
-| [vite-plus](profiles/vite-plus/profile.md)   | Formatting, linting, type checks and tests for TypeScript and JavaScript     |
+| [vite-plus](profiles/vite-plus/profile.md)   | Formatting for any repo, and checks and tests for TypeScript and JavaScript  |
 | [changesets](profiles/changesets/profile.md) | A changelog, version tags and GitHub releases                                |
 | [renovate](profiles/renovate/profile.md)     | Dependency updates, with the small ones grouped into one pull request a week |
 
@@ -90,6 +92,7 @@ Each profile's page says which repos it's for and which other profiles it needs.
 ## Documentation
 
 - [Using repo-kit](docs/using-repo-kit.md): how to apply and update profiles, with Claude or by hand.
+- [Groups](docs/groups.md): which profiles suit which repos, and why.
 - [Changelog](CHANGELOG.md): what changed in each release.
 - [Glossary](GLOSSARY.md): what the words used here mean.
 - [Decisions](docs/adr/): why repo-kit works this way.
