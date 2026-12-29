@@ -8,6 +8,10 @@ Everything needed to set up a GitHub repo the same way every time, and to bring 
 A folder in repo-kit that sets up one thing in a repo, such as its issue labels or a workflow.
 _Avoid_: Kit, role, template
 
+**Group**:
+The **profiles** that suit every repo with one thing in common, such as being public or making releases. A repo can be in several.
+_Avoid_: Set, stack, preset, bundle
+
 **Record**:
 The `.repo-kit.yml` file at the root of a repo, listing its **profiles** and the repo-kit version each one is at.
 _Avoid_: Config, manifest, lock file

@@ -8,7 +8,7 @@ It works like this:
 2. **After it's merged, a workflow opens the release PR**, called "chore: release". It has the new version and its changelog. Later changesets are added to the same PR, so it can stay open as long as you like.
 3. **You merge the release PR when you want a release.** The workflow then makes the tag and the GitHub release.
 
-It's for repos with one version for everything. It doesn't cover workspaces whose packages each have their own version, and it never publishes to npm.
+It's for repos with one version for everything, in any language. A repo without JavaScript gets a small `package.json` too, which holds the version. If the version is also in another file, such as `pyproject.toml`, [keep the two the same](#good-to-know). It doesn't cover workspaces whose packages each have their own version, and it never publishes to npm.
 
 ## What it adds
 
@@ -170,6 +170,22 @@ You add these parts by hand, because each repo has its own version of the file:
 
 - **The release PR says that packages will be published to npm.** That text comes from Changesets, and is wrong here.
 - **The check also passes if a pull request only edits a changeset that's already on the main branch.** Look out for that when you review.
+- **A release changes the version only in `package.json`.** Go uses the tag, so it needs nothing more. If another file has the version too, update it in the release PR. For example, save this as `scripts/sync-version.sh` for a `pyproject.toml`. It changes the first line that starts with `version =`:
+
+  ```sh
+  VERSION=$(node -p 'require("./package.json").version') || exit 1
+  export VERSION
+  perl -0pi -e 's/^version = .*/version = "$ENV{VERSION}"/m' pyproject.toml
+  ```
+
+  Then run it in `release.yml`, in the step "Open or update the release PR", by changing `script` to this:
+
+  ```yaml
+  script: bash -c "vp exec changeset version && bash scripts/sync-version.sh && vp fmt --no-error-on-unmatched-pattern CHANGELOG.md"
+  ```
+
+  If a lock file has the version as well, update that in the same script.
+
 - **Never move or delete a release's tag.** People and tools may rely on it.
 
 ## Update it

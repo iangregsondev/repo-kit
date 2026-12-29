@@ -5,7 +5,9 @@ Sets up formatting, linting, type checks and tests with [Vite+](https://viteplus
 - **Before each commit:** a git hook formats the files in the commit and fixes what it can. It stops the commit if a lint or type error is left.
 - **On each pull request, and on `main`:** a workflow called "Check" does the same checks on the whole repo, without fixing anything, and runs the tests. It catches what the hook can't, such as a change that breaks a file outside the commit.
 
-It's for repos with TypeScript or JavaScript that runs on Node.js. Only TypeScript files get type checks, unless you [turn them on for JavaScript](#good-to-know) too. It uses [pnpm](https://pnpm.io) to install packages.
+It's for any repo, because it also formats files such as Markdown, YAML and JSON. The other checks are for TypeScript and JavaScript that runs on Node.js, or in a browser if you change a few settings in step 1. It doesn't check code in other languages, such as Go, so keep using their own tools for that. Everyone who works on the repo needs Vite+, whatever its language.
+
+Only TypeScript files get type checks, unless you [turn them on for JavaScript](#good-to-know) too. It uses [pnpm](https://pnpm.io) to install packages.
 
 ## What it adds
 
@@ -62,6 +64,17 @@ You add these parts by hand, because each repo has its own version of the file:
 
    If the repo already has its own `tsconfig.json`, for example for a web app, you can keep it with `--keep tsconfig.json`. Make sure it has `"strict": true`.
 
+   **If the repo has code that runs in a browser**, such as a frontend app, and you use the profile's `tsconfig.json`, change these settings in it. The profile's own are for Node.js, so without this `vp check` fails on browser code, with errors such as "Cannot find name 'document'":
+
+   ```json
+   "module": "esnext",
+   "moduleResolution": "bundler",
+   "lib": ["ES2022", "DOM", "DOM.Iterable"],
+   "types": ["node", "vite-plus/client"],
+   ```
+
+   Add what your framework needs too, such as `"jsx": "react-jsx"` for React.
+
 2. **Add the parts.** If the repo doesn't have one of these files yet, create it from the part:
 
    ```sh
@@ -93,7 +106,24 @@ You add these parts by hand, because each repo has its own version of the file:
    vp install
    ```
 
-4. **Format the repo, and fix what can be fixed:**
+4. **Format the repo, and fix what can be fixed.**
+
+   **First leave out the files that Vite+ shouldn't touch**, because it checks every file it supports unless `.gitignore` lists it. Look for code copied from other projects, such as Go's `vendor/`, and templates that only look like YAML or JSON, such as a Helm chart's, which make the check fail. If there are any, change `vite.config.ts` like this, with your own paths:
+
+   ```ts
+   const ignorePatterns = ["vendor/**", "chart/templates/**"];
+
+   export default defineConfig({
+     // …
+     fmt: { ignorePatterns },
+     lint: {
+       ignorePatterns,
+       // …
+     },
+   });
+   ```
+
+   Then run:
 
    ```sh
    vp check --fix
