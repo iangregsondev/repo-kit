@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-repo-kit holds profiles: folders that each set up one thing in a repo. `README.md` says how they're used.
+repo-kit holds profiles: folders that each set up one thing in a repo. `docs/using-repo-kit.md` says how they're used.
 
 - **Words:** before writing docs, issues or a profile, read `GLOSSARY.md` and use its terms.
 - **Decisions:** before changing how profiles are built, copied, recorded or versioned, read `docs/adr/`.
@@ -56,7 +56,7 @@ If the problem is in something this repo gets from elsewhere, such as a repo-kit
 
   No other setting can go there, and any other `profile.md` can't start with `---`.
 
-- **When you add a profile**, add a line for it under "Profiles" in `README.md`.
+- **When you add a profile**, add a short line for it to the group that fits, under "Profiles" in `README.md`.
 - **To apply a new profile to repo-kit itself**, use two PRs: one that adds the profile, then one that applies it. The script only uses profiles merged on `main`. Apply it with `--version origin/main`, because the script otherwise uses the newest release, which may not have it yet.
 
 ## Tests

@@ -14,6 +14,7 @@ profiles:
   needs-info: f40b90ed7a43a00e6c45387b9717e249983c036d
   pr-template: c97b468a9eff576e57cadecf75d5ec086aad8d9e
   protect-main: 23b1714beb16c4f9bb2055edf9dac6a10e32a5cc
+  readme: 9b2b3a3803b633a9d69122fbab5a6e0efe3a98ab
   renovate: 544d93612dc0a79ca3424c6e1c1c0d23a4cecd8d
   security: ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09
   vite-plus: 544d93612dc0a79ca3424c6e1c1c0d23a4cecd8d
