@@ -1,5 +1,49 @@
 # repo-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- [#42](https://github.com/iangregsondev/repo-kit/pull/42) [`eb2d7db`](https://github.com/iangregsondev/repo-kit/commit/eb2d7db370b03a1def35c8790f8d8ef08f3755c3) - **agent-skills:** Action needed: if the repo has an `AGENTS.md`, the "Agent skills" section now goes there, so move it if it's in another file. Then make sure Claude Code loads `AGENTS.md`. By default, it ignores that file in a repo with a `CLAUDE.md` or `.claude/CLAUDE.md`, and for anyone who has a `CLAUDE.local.md`. Add the line `@AGENTS.md` to `CLAUDE.md`, or `@../AGENTS.md` to `.claude/CLAUDE.md`. If the repo has neither file, create a `CLAUDE.md` with that first line. Repos without an `AGENTS.md` have nothing to do.
+
+- [#53](https://github.com/iangregsondev/repo-kit/pull/53) [`a5e73a6`](https://github.com/iangregsondev/repo-kit/commit/a5e73a6f671981287f522e79fe96a65fa24ada89) - **ai-label:** a new profile with a workflow that labels a pull request `bot:ai-assisted` when the `**AI:**` line in its description says that AI was used, and removes the label when the answer is "None". It also adds a workflow that tests the scripts in `.github/scripts/`. It needs an `**AI:**` line, such as from `pr-template`, and a public repo also needs an Actions policy, which `profile.md` has the command for.
+
+- [#57](https://github.com/iangregsondev/repo-kit/pull/57) [`d1d0a08`](https://github.com/iangregsondev/repo-kit/commit/d1d0a0882578a4f902e20ae51f4a801166f1ebd6) - **claude-md:** the starter has a new section, "Problems you notice". It tells agents to report a problem that their task doesn't cover, instead of ignoring it or fixing it in passing. They search the issues first, and create one only once the maintainer agrees. To get it, add the section after "Workflow", in the file that has the starter's sections.
+
+- [#66](https://github.com/iangregsondev/repo-kit/pull/66) [`ca1aa15`](https://github.com/iangregsondev/repo-kit/commit/ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09) - **codeowners:** a new profile with a `CODEOWNERS` file, so GitHub asks the maintainer to review each pull request that someone else opens. It only asks: `profile.md` says how to require the review, and why someone who works alone shouldn't. One gap names who reviews.
+
+- [#66](https://github.com/iangregsondev/repo-kit/pull/66) [`ca1aa15`](https://github.com/iangregsondev/repo-kit/commit/ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09) - **contributing:** a new profile with a contributing guide, `CONTRIBUTING.md`. It covers opening an issue first, what the triage labels mean, filling in the pull request template and saying whether AI was used. Six gaps fit it to your repo. It needs `agent-skills`, `issue-forms` and `pr-template`, and `profile.md` says what to change if you don't use `needs-info` or `issue-approved`.
+
+- [#48](https://github.com/iangregsondev/repo-kit/pull/48) [`05e831b`](https://github.com/iangregsondev/repo-kit/commit/05e831b849a28f36ceb0bd06bf8f364a72fd938c) - **issue-approved:** a new profile with a check that fails a pull request to `main` unless every issue it closes is open and labelled `ready-for-agent` or `ready-for-human`. Pull requests that you label `no-issue-needed` pass without one, and so do the release pull request and the ones opened by Renovate or Dependabot. It needs `agent-skills`, and a public repo also needs an Actions policy, which `profile.md` has the command for.
+
+- [#60](https://github.com/iangregsondev/repo-kit/pull/60) [`a3aa101`](https://github.com/iangregsondev/repo-kit/commit/a3aa10140a3b5ccea8b5812bef9d21ed111a6704) - **issue-forms:** a new profile with forms for bug reports, feature requests and tasks. Each asks for what you need to triage the issue, and adds the label `needs-triage`. Only people with write access can still open a blank issue. Four gaps fit the bug form to your repo. It needs `agent-skills`, for the label.
+
+- [#44](https://github.com/iangregsondev/repo-kit/pull/44) [`f40b90e`](https://github.com/iangregsondev/repo-kit/commit/f40b90ed7a43a00e6c45387b9717e249983c036d) - **needs-info:** a new profile for issues that wait for an answer. Its daily workflow moves an issue back to `needs-triage` after a reply, and closes it after 14 days without one. It also removes `needs-info` and `needs-triage` from closed issues, and tells agents how to ask a question so that the workflow sees the reply. It needs `agent-skills`.
+
+- [#51](https://github.com/iangregsondev/repo-kit/pull/51) [`c97b468`](https://github.com/iangregsondev/repo-kit/commit/c97b468a9eff576e57cadecf75d5ec086aad8d9e) - **pr-template:** a new profile with a template for pull request descriptions. It asks what changed, whether AI helped, for evidence that it works, how hard it is to undo, what could break, and which issues it closes. Three gaps fit it to your repo, and a line for `CLAUDE.md` tells agents to use it.
+
+- [#74](https://github.com/iangregsondev/repo-kit/pull/74) [`9b2b3a3`](https://github.com/iangregsondev/repo-kit/commit/9b2b3a3803b633a9d69122fbab5a6e0efe3a98ab) - **readme:** a new profile with a README that tells visitors what the project is, whether they can use it yet and how to start. It's a short core that suits any project, plus optional sections such as an image, install steps, settings, help and security. It also says how to bring the content of an existing README across. The README then belongs to your repo, so updates never change it.
+
+- [#68](https://github.com/iangregsondev/repo-kit/pull/68) [`544d936`](https://github.com/iangregsondev/repo-kit/commit/544d93612dc0a79ca3424c6e1c1c0d23a4cecd8d) - **renovate:** a new profile that keeps dependencies up to date with Renovate. Minor and patch updates come in one pull request a week, and major ones wait for your approval. GitHub Actions are pinned to commits. Most new versions wait 3 days, but security fixes for packages don't. A workflow checks `renovate.json` with Renovate's own validator. One gap is your time zone, and you install the Renovate App yourself.
+
+- [#66](https://github.com/iangregsondev/repo-kit/pull/66) [`ca1aa15`](https://github.com/iangregsondev/repo-kit/commit/ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09) - **security:** a new profile with a security policy, `SECURITY.md`. It sends people to GitHub's private vulnerability reporting, and says which versions get fixes, how soon you reply and what happens next. Three gaps fit it to your repo. It's for public repos.
+
+- [#68](https://github.com/iangregsondev/repo-kit/pull/68) [`544d936`](https://github.com/iangregsondev/repo-kit/commit/544d93612dc0a79ca3424c6e1c1c0d23a4cecd8d) - **vite-plus:** pnpm now waits 3 days before it installs a new version, instead of a week, to match the new `renovate` profile. To get it, set `minimumReleaseAge: 4320` in `pnpm-workspace.yaml`. If you use Renovate with a 3-day wait and keep the week, its pull requests can fail until the week is over.
+
+### Patch Changes
+
+- [#44](https://github.com/iangregsondev/repo-kit/pull/44) [`f40b90e`](https://github.com/iangregsondev/repo-kit/commit/f40b90ed7a43a00e6c45387b9717e249983c036d) - **agent-skills:** the instructions now link to the new `needs-info` profile, which checks for replies every day.
+
+- [#42](https://github.com/iangregsondev/repo-kit/pull/42) [`eb2d7db`](https://github.com/iangregsondev/repo-kit/commit/eb2d7db370b03a1def35c8790f8d8ef08f3755c3) - **claude-md:** the instructions now say where the starter's sections go in any repo with an `AGENTS.md`: in that file, which `CLAUDE.md` or `.claude/CLAUDE.md` then loads.
+
+- [#48](https://github.com/iangregsondev/repo-kit/pull/48) [`05e831b`](https://github.com/iangregsondev/repo-kit/commit/05e831b849a28f36ceb0bd06bf8f364a72fd938c) - **claude-md:** the instructions now point to the new `issue-approved` profile, whose check fails a pull request that has no approved issue.
+
+- [#66](https://github.com/iangregsondev/repo-kit/pull/66) [`ca1aa15`](https://github.com/iangregsondev/repo-kit/commit/ca1aa1511303c73bcb7064fa0c5b52a13f8e0d09) - **needs-info:** the instructions for changing the 14 days now include your contributing guide, which may mention them too.
+
+- [#53](https://github.com/iangregsondev/repo-kit/pull/53) [`a5e73a6`](https://github.com/iangregsondev/repo-kit/commit/a5e73a6f671981287f522e79fe96a65fa24ada89) - **pr-template:** the instructions now link to `ai-label`, the profile that reads the `**AI:**` line. The template itself hasn't changed.
+
+- [#48](https://github.com/iangregsondev/repo-kit/pull/48) [`05e831b`](https://github.com/iangregsondev/repo-kit/commit/05e831b849a28f36ceb0bd06bf8f364a72fd938c) - **protect-main:** the instructions now list `Issue approved`, from the new `issue-approved` profile, as a check that's safe to require. They also say how to start it on the release pull request if you have no release bot.
+
 ## 0.2.0
 
 ### Minor Changes
