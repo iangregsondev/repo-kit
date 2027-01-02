@@ -1,5 +1,23 @@
 # repo-kit
 
+## 0.4.0
+
+### Minor Changes
+
+- [#85](https://github.com/iangregsondev/repo-kit/pull/85) [`331be8e`](https://github.com/iangregsondev/repo-kit/commit/331be8e7cd1d960fb8db65773ce41a0ed7e8e693) - **nx:** this new profile sets up Nx, for repos with several apps or packages. On each pull request, it runs only the tests and builds of the projects that the change affects, and on `main` it runs them all. It suits repos with more than one language, such as a Next.js app beside a Go service, or with slow tests. Its page says how to add projects, and how to choose Nx plugins.
+
+- [#85](https://github.com/iangregsondev/repo-kit/pull/85) [`331be8e`](https://github.com/iangregsondev/repo-kit/commit/331be8e7cd1d960fb8db65773ce41a0ed7e8e693) - **vite-plus:** Action needed: if the repo already has its own `.github/workflows/nx.yml` that doesn't run the tests, give it another name before you update. `check.yml` now leaves the tests to that file, so they don't run twice beside the new nx profile. Repos without an `nx.yml` have nothing to do.
+
+### Patch Changes
+
+- [#77](https://github.com/iangregsondev/repo-kit/pull/77) [`cb14890`](https://github.com/iangregsondev/repo-kit/commit/cb1489064426faced127337cd831766ee9f561ce) - **changesets:** its page now says that it works for repos in any language, and how to update a version that's also in another file, such as `pyproject.toml`.
+
+- [#85](https://github.com/iangregsondev/repo-kit/pull/85) [`331be8e`](https://github.com/iangregsondev/repo-kit/commit/331be8e7cd1d960fb8db65773ce41a0ed7e8e693) - **changesets:** its page now says that it doesn't work yet in a monorepo that lists its packages in `pnpm-workspace.yaml`, and why.
+
+- [#85](https://github.com/iangregsondev/repo-kit/pull/85) [`331be8e`](https://github.com/iangregsondev/repo-kit/commit/331be8e7cd1d960fb8db65773ce41a0ed7e8e693) - **protect-main:** its page now lists `Nx`, the check from the new nx profile, among the ones that are safe to require. In a repo with that profile, require it beside `Check`, which then no longer runs the tests.
+
+- [#77](https://github.com/iangregsondev/repo-kit/pull/77) [`cb14890`](https://github.com/iangregsondev/repo-kit/commit/cb1489064426faced127337cd831766ee9f561ce) - **vite-plus:** its page now says that it suits any repo, because it also formats files such as Markdown and YAML, but doesn't check code in other languages, such as Go. It also says what to change for code that runs in a browser, and how to leave out files it shouldn't touch, such as `vendor/` or Helm templates.
+
 ## 0.3.0
 
 ### Minor Changes
