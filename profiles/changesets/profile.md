@@ -8,7 +8,7 @@ It works like this:
 2. **After it's merged, a workflow opens the release PR**, called "chore: release". It has the new version and its changelog. Later changesets are added to the same PR, so it can stay open as long as you like.
 3. **You merge the release PR when you want a release.** The workflow then makes the tag and the GitHub release.
 
-It's for repos with one version for everything, in any language. A repo without JavaScript gets a small `package.json` too, which holds the version. If the version is also in another file, such as `pyproject.toml`, [keep the two the same](#good-to-know). It doesn't cover workspaces whose packages each have their own version, and it never publishes to npm.
+It's for repos with one version for everything, in any language. A repo without JavaScript gets a small `package.json` too, which holds the version. If the version is also in another file, such as `pyproject.toml`, [keep the two the same](#good-to-know). It doesn't work [yet](https://github.com/iangregsondev/repo-kit/issues/84) in a monorepo that lists its packages in `pnpm-workspace.yaml`, such as one with the [nx](../nx/profile.md) profile, and it never publishes to npm.
 
 ## What it adds
 
@@ -88,7 +88,7 @@ You add these parts by hand, because each repo has its own version of the file:
      - **If the repo already has version tags,** set `version` to the newest one, without the `v`. Otherwise the next release could get a lower number, or one that's already taken.
      - If it has none, keep the `version` you have, or start with `0.0.0`.
      - `"private": true` stops anyone publishing the package to npm by mistake. Leave it out if you publish the package in some other way, because npm refuses private packages. Then make the release here before you publish: a version that's already on npm doesn't get a tag.
-   - **`pnpm-workspace.yaml`:** add the two lines to your own `catalog`. Don't add a `packages` list, because then the tags would look like `name@1.2.0`.
+   - **`pnpm-workspace.yaml`:** add the two lines to your own `catalog`. Don't add a `packages` list. Without the root in it, Changesets fails, because the root's `package.json` holds the version. With the root in it, the tags would look like `name@1.2.0`.
 
 4. **Install Changesets:**
 

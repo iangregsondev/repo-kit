@@ -63,8 +63,11 @@ If you use these profiles, their checks are safe to require:
 | Profile                                          | Checks           |
 | ------------------------------------------------ | ---------------- |
 | [`vite-plus`](../vite-plus/profile.md)           | `Check`          |
+| [`nx`](../nx/profile.md)                         | `Nx`             |
 | [`changesets`](../changesets/profile.md)         | `Changeset`      |
 | [`issue-approved`](../issue-approved/profile.md) | `Issue approved` |
+
+**With `nx`, require both `Nx` and `Check`.** `Check` then leaves the tests to `Nx`, so on its own it lets a pull request with failing tests through.
 
 The workflow of `issue-approved` has `branches: [main]`, but it's still safe if `main` is your default branch: it runs on every pull request into the branch that the ruleset protects.
 
