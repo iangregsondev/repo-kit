@@ -43,13 +43,14 @@ Claude lists the profiles that fit, and why. Nothing changes until you ask it to
 
 ## Profiles
 
-Not sure which ones you need? [Groups](docs/groups.md) list the profiles that suit every repo, public repos, and repos that make releases. Tell Claude what kind of repo you have, and it suggests a list for you to change before anything is applied.
+Not sure which ones you need? [Groups](docs/groups.md) list the profiles that suit every repo, public repos, repos that make releases, and monorepos. Tell Claude what kind of repo you have, and it suggests a list for you to change before anything is applied.
 
 **Code and releases**
 
 | Profile                                      | What it sets up                                                              |
 | -------------------------------------------- | ---------------------------------------------------------------------------- |
 | [vite-plus](profiles/vite-plus/profile.md)   | Formatting for any repo, and checks and tests for TypeScript and JavaScript  |
+| [nx](profiles/nx/profile.md)                 | Tests and builds for monorepos, only for the projects a change affects       |
 | [changesets](profiles/changesets/profile.md) | A changelog, version tags and GitHub releases                                |
 | [renovate](profiles/renovate/profile.md)     | Dependency updates, with the small ones grouped into one pull request a week |
 

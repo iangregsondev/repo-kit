@@ -1,6 +1,6 @@
 # Groups
 
-A group lists the profiles that suit every repo with one thing in common, such as being public. A repo can be in several: a public app that makes releases is in all three. Together, they're a starting point, so add or leave out any profile you like.
+A group lists the profiles that suit every repo with one thing in common, such as being public. A repo can be in several: a public app that makes releases is in the first three below. Together, they're a starting point, so add or leave out any profile you like.
 
 [Choosing profiles](using-repo-kit.md#choosing-profiles) says how to go from groups to a set-up repo.
 
@@ -43,3 +43,13 @@ For repos whose users need to know which version they have and what changed in i
 | Profile                                         | Why it's here                                                                       |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [changesets](../profiles/changesets/profile.md) | Each release gets a version tag and a changelog, in the same way for every language |
+
+## Monorepo
+
+For repos that hold several apps or packages.
+
+| Profile                         | Why it's here                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| [nx](../profiles/nx/profile.md) | Each pull request runs only the tests and builds of the projects that it affects |
+
+Add `nx` only if the repo has projects in more than one language, or its tests and builds are slow. Otherwise `vite-plus` is enough, because Vite+ can run tasks across packages too, with `vp run`. The `changesets` profile doesn't work in a monorepo [yet](https://github.com/iangregsondev/repo-kit/issues/84).

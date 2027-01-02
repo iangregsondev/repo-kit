@@ -32,7 +32,7 @@ Run `git pull` in repo-kit first, then:
 
 [Groups](groups.md) list the profiles that suit repos with something in common. Use them to set up a new repo, or to see what an existing one is missing. Nothing changes until step 5.
 
-1. **Find the repo's groups.** Every repo is in the first one. For the others, look at the repo and at what you know about it: is it public, or going to be, and does it make releases? If you're Claude, ask only about what you can't tell.
+1. **Find the repo's groups.** Every repo is in the first one. For the others, look at the repo and at what you know about it: is it public, or going to be, does it make releases, and does it hold several apps or packages? If you're Claude, ask only about what you can't tell.
 2. **List the profiles in those groups**, with why each one is there. If the repo has a `.repo-kit.yml`, mark the ones it already lists.
 3. **Check that each one suits the repo.** Its `profile.md` says what kind of repo it's for, near the top, and what it needs under "Before you start". If it needs a profile that isn't on the list, add that one or leave both out. For a kind of repo that no group covers, look through the other profiles in the same way.
 4. **Add or leave out any you like.** Leaving one out can affect others: `issue-approved`, for example, needs the labels from `agent-skills`. If you're Claude, show the list, say what each change would affect, and wait for a yes.

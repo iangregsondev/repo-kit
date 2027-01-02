@@ -197,6 +197,7 @@ You add these parts by hand, because each repo has its own version of the file:
 
 - **pnpm's own version is in `package.json`**, under `devEngines`. When you change it, choose one that has been out for 3 days.
 - **The workflow uses Node.js 24.** When you change that in `check.yml`, change `@types/node` in `pnpm-workspace.yaml` to match.
+- **In a repo with the [nx](../nx/profile.md) profile, its workflow runs the tests instead.** `check.yml` skips them if there's a file called `.github/workflows/nx.yml`, even one you wrote yourself. If yours doesn't run the tests, give it another name.
 - **Lint warnings fail the checks**, so a new version of Vite+ can bring new failures. To turn off a rule you disagree with, set it to `"off"` under `rules` in `vite.config.ts`.
 - **To check types in JavaScript files too**, add these to `compilerOptions` in `tsconfig.json`. Older code can show many errors at first:
 

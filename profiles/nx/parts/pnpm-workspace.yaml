@@ -1,0 +1,13 @@
+# The folders that hold the repo's apps and packages.
+packages:
+  - "apps/*"
+  - "packages/*"
+
+catalog:
+  # Nx's own plugins, such as @nx/next, need exactly the same version.
+  nx: 24.2.1
+
+# pnpm asks for a choice about each package that runs a script when it's installed. Nx only needs
+# its own for Nx Cloud, which this repo doesn't use.
+allowBuilds:
+  nx: false

@@ -40,10 +40,13 @@ jobs:
         run: vp check
 
       # Runs even if the check above failed, so one run shows every problem.
+      # In a repo with the nx profile, nx.yml runs the tests instead.
       - name: Run the tests
         if: ${{ !cancelled() }}
         run: |
-          if git ls-files | grep -qE '\.(test|spec)\.[cm]?[jt]sx?$'; then
+          if [ -f .github/workflows/nx.yml ]; then
+            echo "nx.yml runs the tests"
+          elif git ls-files | grep -qE '\.(test|spec)\.[cm]?[jt]sx?$'; then
             vp test
           else
             echo "No tests yet"
